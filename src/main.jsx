@@ -1,12 +1,12 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import React from "react";
+import ReactDOM from "react-dom/client";
 import "./index.css";
-import App from "./App.jsx";
-// import PageDashboard from "./latihan/pages/PageDashboard.jsx";
+import Parent from "./latihan/Parent.jsx";
+// import App from "./App.jsx";
 
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    {/* ganti jadi <PageDashboard /> untuk melihat hasil latihan responsive */}
-    <App />
-  </StrictMode>,
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    {/* ganti jadi <App /> untuk kembali ke halaman Finebank (router) */}
+    <Parent />
+  </React.StrictMode>,
 );
