@@ -1,4 +1,5 @@
 import React from "react";
+import "./App.css";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import DashboardPage from "./pages/dashboard";
 import BalancePage from "./pages/balance";
