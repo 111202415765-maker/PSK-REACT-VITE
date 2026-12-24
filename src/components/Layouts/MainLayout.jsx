@@ -5,6 +5,8 @@ import Logo from "../Elements/Logo";
 import Input from "../Elements/Input";
 import Icon from "../Elements/Icon";
 import { ThemeContext } from "../../context/themeContext";
+import { AuthContext } from "../../context/authContext";
+import { logoutService } from "../../services/authService";
 
 const themes = [
   { name: "theme-green", bgcolor: "bg-[#299D91]", color: "#299D91" },
@@ -17,6 +19,19 @@ const themes = [
 function MainLayout(props) {
   const { children } = props;
   const { theme, setTheme } = useContext(ThemeContext);
+  const { user, logout } = useContext(AuthContext);
+
+  const handleLogout = async () => {
+    try {
+      await logoutService();
+      logout();
+    } catch (err) {
+      console.error(err);
+      if (err.status === 401) {
+        logout();
+      }
+    }
+  };
 
   const menu = [
     { id: 1, name: "Overview", icon: <Icon.Overview />, link: "/" },
@@ -76,22 +91,22 @@ function MainLayout(props) {
               </div>
             </div>
 
-            <NavLink
-              to="/login"
-              className="flex bg-special-bg3 text-white px-4 py-3 rounded-md"
+            <div
+              onClick={handleLogout}
+              className="flex bg-special-bg3 text-white px-4 py-3 rounded-md cursor-pointer"
             >
               <div className="mx-auto sm:mx-0 text-primary">
                 <Icon.Logout />
               </div>
               <div className="ms-3 hidden sm:block">Logout</div>
-            </NavLink>
+            </div>
 
             <div className="border my-10 border-b-special-bg"></div>
 
             <div className="flex justify-between items-center">
               <div>Avatar</div>
               <div className="hidden sm:block">
-                Username
+                {user?.name}
                 <br />
                 View Profile
               </div>
@@ -106,7 +121,7 @@ function MainLayout(props) {
           <header className="flex items-center justify-between border-b border-gray-05 px-6 py-4">
             <div className="flex items-center">
               <div className="me-4 text-xl font-bold text-defaultBlack">
-                Username
+                {user?.name}
               </div>
               <div className="text-sm text-gray-03">May 19, 2023</div>
             </div>

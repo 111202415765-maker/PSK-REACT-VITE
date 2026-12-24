@@ -1,14 +1,23 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import LabeledInput from "../Elements/LabeledInput";
 import CheckBox from "../Elements/CheckBox";
 import Button from "../Elements/Button";
 import GoogleIcon from "../Elements/GoogleIcon";
 
-function FormSignIn() {
+function FormSignIn(props) {
+  const { onSubmit } = props;
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSubmit(email, password);
+  };
+
   return (
     <>
-      <form>
+      <form onSubmit={handleSubmit}>
         {/* input */}
         <div className="mb-4">
           <LabeledInput
@@ -18,6 +27,8 @@ function FormSignIn() {
             type="email"
             placeholder="hello@example.com"
             backgroundColor="bg-white"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
         </div>
         <div className="mb-4">
@@ -28,6 +39,8 @@ function FormSignIn() {
             type="password"
             placeholder="••••••••••••••"
             backgroundColor="bg-white"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
           />
         </div>
 

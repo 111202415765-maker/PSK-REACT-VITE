@@ -1,30 +1,61 @@
-import React from "react";
+import React, { useContext } from "react";
+import { createBrowserRouter, RouterProvider, Navigate } from "react-router-dom";
 import "./App.css";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import DashboardPage from "./pages/dashboard";
 import BalancePage from "./pages/balance";
 import SignInPage from "./pages/signin";
 import SignUpPage from "./pages/signup";
 import ErrorPage from "./pages/error";
+import { AuthContext } from "./context/authContext";
+
+// hanya user yang sudah login yang boleh mengakses halaman ini
+const RequireAuth = ({ children }) => {
+  const { user } = useContext(AuthContext);
+
+  return user ? children : <Navigate to="/login" replace />;
+};
+
+// kebalikannya : user yang sudah login tidak perlu lihat form login/register
+const NotRequireAuth = ({ children }) => {
+  const { user } = useContext(AuthContext);
+
+  return user ? <Navigate to="/" replace /> : children;
+};
 
 function App() {
   const myRouter = createBrowserRouter([
     {
       path: "/",
-      element: <DashboardPage />,
+      element: (
+        <RequireAuth>
+          <DashboardPage />
+        </RequireAuth>
+      ),
       errorElement: <ErrorPage />,
     },
     {
-      path: "/balance",
-      element: <BalancePage />,
-    },
-    {
       path: "/login",
-      element: <SignInPage />,
+      element: (
+        <NotRequireAuth>
+          <SignInPage />
+        </NotRequireAuth>
+      ),
     },
     {
       path: "/register",
-      element: <SignUpPage />,
+      element: (
+        <NotRequireAuth>
+          <SignUpPage />
+        </NotRequireAuth>
+      ),
+    },
+    {
+      path: "/balance",
+      element: (
+        <RequireAuth>
+          <BalancePage />
+        </RequireAuth>
+      ),
     },
   ]);
 
