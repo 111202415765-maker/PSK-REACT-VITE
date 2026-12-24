@@ -22,11 +22,15 @@ import ArrowDownSVG from "../../assets/icons/Downarrow.svg?react";
 import ArrowUpSVG from "../../assets/icons/Uparrow.svg?react";
 import MastercardSVG from "../../assets/icons/Mastercard-Logo.svg?react";
 import VisaSVG from "../../assets/icons/Visa_Logo.svg?react";
+import ArrowUpRightSVG from "../../assets/icons/arrow-up-right.svg?react";
+import EditSVG from "../../assets/icons/edit.svg?react";
+import TargetSVG from "../../assets/icons/target.svg?react";
+import AwardSVG from "../../assets/icons/Award.svg?react";
 
 const createIcon =
-  (SVG) =>
+  (SVG, defaultWidth) =>
   ({ size = 24, color = "currentColor", ...props }) => (
-    <SVG width={size} height={size} stroke={color} {...props} />
+    <SVG width={defaultWidth ?? size} height={size} stroke={color} {...props} />
   );
 
 const Icon = {
@@ -52,8 +56,12 @@ const Icon = {
   ArrowRight: createIcon(ArrowRightSVG),
   ArrowDown: createIcon(ArrowDownSVG),
   ArrowUp: createIcon(ArrowUpSVG),
-  Mastercard: createIcon(MastercardSVG),
-  Visa: createIcon(VisaSVG),
+  Edit: createIcon(EditSVG),
+  Mastercard: createIcon(MastercardSVG, 40),
+  Visa: createIcon(VisaSVG, 40),
+  Target: createIcon(TargetSVG),
+  Award: createIcon(AwardSVG),
+  ArrowUpRight: createIcon(ArrowUpRightSVG),
 };
 
 export default Icon;
