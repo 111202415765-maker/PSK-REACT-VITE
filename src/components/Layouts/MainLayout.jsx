@@ -84,7 +84,7 @@ function MainLayout(props) {
                 {themes.map((t) => (
                   <div
                     key={t.name}
-                    className={`${t.bgcolor} w-6 h-6 rounded-md cursor-pointer mb-2`}
+                    className={`${t.bgcolor} w-6 h-6 rounded-md cursor-pointer hover:scale-105 mb-2`}
                     onClick={() => setTheme(t)}
                   ></div>
                 ))}
@@ -93,7 +93,7 @@ function MainLayout(props) {
 
             <div
               onClick={handleLogout}
-              className="flex bg-special-bg3 text-white px-4 py-3 rounded-md cursor-pointer"
+              className="flex bg-special-bg3 text-white px-4 py-3 rounded-md cursor-pointer hover:scale-105"
             >
               <div className="mx-auto sm:mx-0 text-primary">
                 <Icon.Logout />
@@ -127,7 +127,7 @@ function MainLayout(props) {
             </div>
 
             <div className="flex items-center">
-              <div className="me-4 text-primary">
+              <div className="me-4 text-primary animate-bounce">
                 <NotificationsIcon fontSize="small" />
               </div>
               <div className="w-52">

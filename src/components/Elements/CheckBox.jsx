@@ -1,21 +1,22 @@
 import React from "react";
 
 function CheckBox(props) {
-  const { name, children } = props;
+  const { id, name, label, children, ...rest } = props;
 
   return (
     <>
       <label
-        htmlFor={name}
+        htmlFor={id || name}
         className="flex items-center gap-2 text-sm text-gray-01"
       >
         <input
-          id={name}
+          id={id || name}
           name={name}
           type="checkbox"
-          className="h-4 w-4 rounded border-gray-04 accent-primary"
+          className="h-4 w-4 rounded border-gray-04 accent-primary cursor-pointer"
+          {...rest}
         />
-        {children}
+        {label || children}
       </label>
     </>
   );

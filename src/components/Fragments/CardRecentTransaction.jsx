@@ -23,8 +23,8 @@ function CardRecentTransaction(props) {
                   key={tab}
                   className={
                     active == tab
-                      ? "px-4 font-bold text-primary border-b-4 border-primary"
-                      : "px-4 font-bold text-gray-01"
+                      ? "px-4 font-bold text-primary border-b-4 border-primary cursor-pointer"
+                      : "px-4 font-bold text-gray-01 cursor-pointer"
                   }
                   value={tab}
                   onClick={() => setActive(tab)}
